@@ -1,14 +1,32 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt, a4paper, oneside, parskip=half]{scrreprt}
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath}
-\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[margin=2.5cm, headheight=14pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[dvipsnames]{xcolor}
 \usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
 \usepackage{subcaption}
+\usepackage{enumitem}
 \usepackage[round]{natbib}
-\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\definecolor{accent}{HTML}{004F9F}
+\addtokomafont{disposition}{\color{accent}}
+\addtokomafont{chapter}{\color{accent}}
+\addtokomafont{section}{\color{accent}}
+\addtokomafont{subsection}{\color{accent}}
+\captionsetup{font=small, labelfont={bf, color=accent}}
+\setlist{itemsep=0.2em, topsep=0.3em}
+
+\usepackage[colorlinks=true, linkcolor=accent, citecolor=accent, urlcolor=accent,
+            pdftitle={Hardening Soil UMAT - verification report}]{hyperref}
 
 \graphicspath{{figures/}}
 \setlength{\emergencystretch}{1.5em}
@@ -17,15 +35,37 @@
 \DeclareUrlCommand\file{\urlstyle{tt}}  % file names, breakable at / and _
 \newcommand{\eref}{^{\mathit{ref}}}
 
-\title{Hardening Soil UMAT --- Test Report}
-\author{ConstitutiveModels}
-\date{October 5, 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Hardening Soil UMAT}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\reporttitle}{%
+  \begin{titlepage}
+    \centering
+    \vspace*{5cm}
+    {\Huge\bfseries\color{accent} Hardening Soil UMAT\par}
+    \vspace{0.8cm}
+    {\Large Test report\par}
+    \vspace{0.5cm}
+    {\color{accent}\rule{0.6\textwidth}{0.8pt}\par}
+    \vspace{0.8cm}
+    {\large ConstitutiveModels\par}
+    \vspace{0.3cm}
+    {\large \today\par}
+    \vfill
+  \end{titlepage}}
 
 \begin{document}
-\maketitle
+\reporttitle
+\tableofcontents
+\clearpage
 
 % ---------------------------------------------------------------------------
-\section{Scope}
+\chapter{Scope}
 
 This report summarises the verification of the Hardening Soil (HS) UMAT
 \file{c_models/hardening_soil/hardening_soil.c}, following \citet{Schanz_1999}, \emph{The
@@ -78,7 +118,7 @@ sand from Table~1 of \citet{Schanz_1999}.
 \end{table}
 
 % ---------------------------------------------------------------------------
-\section{Test results}
+\chapter{Test results}
 
 All 18 unit tests pass (pytest, October 5, 2026).
 
@@ -123,7 +163,7 @@ The remaining difference is the explicit (Euler) integration within the sub-step
 and dilatancy are frozen during a sub-step, while the tangent is evaluated at its end.
 
 % ---------------------------------------------------------------------------
-\section{Shear hardening: drained triaxial compression}
+\chapter{Shear hardening: drained triaxial compression}
 
 Drained triaxial compression at constant $\sigma_3$ uses the unit-test parameters, with the cap off
 and no plastic volume change on the shear surface (dilatancy cut-off active from the start,
@@ -154,7 +194,7 @@ secant stiffness at $q_f/2$ follows Eq.~3 within $1.1\times10^{-5}$ for $\sigma_
 \end{figure}
 
 % ---------------------------------------------------------------------------
-\section{Stress dilatancy and dilatancy cut-off}
+\chapter{Stress dilatancy and dilatancy cut-off}
 
 This case is drained triaxial compression at $\sigma_3 = 100$~kPa with $m = 0$ and the cap off. The
 elastic stiffness is then constant, so the plastic strains follow directly from the total strains.
@@ -206,7 +246,7 @@ computed final value is also $-3.08\,\%$ (Fig.~\ref{fig:dilatancy}b; compare Fig
 \end{figure}
 
 % ---------------------------------------------------------------------------
-\section{Cap: isotropic compression}
+\chapter{Cap: isotropic compression}
 
 The cap is tested in normally consolidated isotropic compression with the unit-test parameters:
 loading from $p = 100$ to $400$~kPa, unloading to $150$~kPa and reloading to $800$~kPa. Only the
@@ -238,7 +278,7 @@ $p_c = 402$~kPa reached in the first branch.
 \end{figure}
 
 % ---------------------------------------------------------------------------
-\section{General stress states}
+\chapter{General stress states}
 
 Three drained paths start from an isotropic state of 100~kPa:
 \begin{itemize}
@@ -270,7 +310,7 @@ plane strain path ends on a face.
 \end{figure}
 
 % ---------------------------------------------------------------------------
-\section{Hostun sand: calibration and oedometer test}
+\chapter{Hostun sand: calibration and oedometer test}
 \label{sec:hostun-oedometer}
 
 \citet{Schanz_1999} calibrate the model for loose Hostun sand (Sec.~6 and Table~1). Its cap input parameters,
@@ -343,7 +383,7 @@ stress state keeps a memory of the unloading--reloading loop.
 \end{figure}
 
 % ---------------------------------------------------------------------------
-\section{Hostun sand: drained triaxial tests}
+\chapter{Hostun sand: drained triaxial tests}
 \label{sec:hostun-drained}
 
 These are drained triaxial compression tests at $\sigma_3 = 300$~kPa (Fig.~6 of \citealp{Schanz_1999}) and
@@ -409,7 +449,7 @@ affect the secant stiffness, since $\psi_m = 0$ below $\sin\varphi_m = \frac{3}{
 \end{figure}
 
 % ---------------------------------------------------------------------------
-\section{Hostun sand: undrained triaxial tests}
+\chapter{Hostun sand: undrained triaxial tests}
 \label{sec:undrained}
 
 Undrained (isochoric) triaxial compression runs from isotropic, normally consolidated states
@@ -441,7 +481,7 @@ own. The response normalised by $\sigma_c$ is therefore the same for every cell 
 strains scale, with $\sigma_c^{1-m}$: the 600~kPa test is the 300~kPa test with all strains multiplied
 by $2^{1-m} = 1.275$. The UMAT satisfies this to $6\times10^{-14}$ (checked for $\psi = 14^\circ$).
 
-\subsection{Computed curves of \texorpdfstring{\citet{Schanz_1999}}{Schanz et al. (1999)}}
+\section{Computed curves of \texorpdfstring{\citet{Schanz_1999}}{Schanz et al. (1999)}}
 \label{sec:undrained-paper}
 
 The computed undrained curves in Figs.~7--8 of \citet{Schanz_1999} cannot result from the parameters of
@@ -513,7 +553,7 @@ their Table~1:
 \end{figure}
 
 % ---------------------------------------------------------------------------
-\section{Numerical aspects}
+\chapter{Numerical aspects}
 \label{sec:numerics}
 
 Within each load step the UMAT sub-steps so that the elastic stress increment per sub-step stays
@@ -553,7 +593,7 @@ increment, and loading at zero confinement and in tension are covered by the uni
 \end{figure}
 
 % ---------------------------------------------------------------------------
-\section{Open points}
+\chapter{Open points}
 \label{sec:open}
 
 \begin{enumerate}

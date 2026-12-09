@@ -28,6 +28,7 @@ tests/.vscode/
 *.fdb_latexmk
 *.fls
 *.log
+*.toc
 *.out
 *.synctex.gz
 docs/*_test_report/*_test_report.pdf
